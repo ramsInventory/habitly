@@ -1,10 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Habitly</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Habitly helps you keep track of your daily habits and progress.">
+    <title>Habitly | Daily Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Habitly - [ram kumar]</h1>
+
+    <!-- Site header -->
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">🌱 Habitly</h1>
+            <p class="today-date">
+                <time datetime="2026-11-16">Monday, 16 November</time>
+            </p>
+        </div>
+    </header>
+
+    <!-- Main page content -->
+    <main class="container">
+
+        <!-- Daily and weekly progress summary -->
+        <section class="summary-section" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Your Progress</h2>
+
+            <div class="summary-grid">
+                <article class="stat-card">
+                    <h3>Done today</h3>
+                    <p>3/5</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>Best streak</h3>
+                    <p>12 days</p>
+                </article>
+
+                <article class="stat-card">
+                    <h3>This week</h3>
+                    <p>78%</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- List of daily habits -->
+        <section class="habits-section" aria-labelledby="habits-heading">
+            <h2 id="habits-heading">My Habits</h2>
+
+            <div class="habits-grid">
+                <article class="habit-card">
+                    <h3>💧 Drink Water</h3>
+                    <p>7 days streak</p>
+                    <button type="button">Complete</button>
+                </article>
+
+                <article class="habit-card">
+                    <h3>📚 Read a Book</h3>
+                    <p>5 days streak</p>
+                    <button type="button">Complete</button>
+                </article>
+
+                <article class="habit-card">
+                    <h3>🏃 Exercise</h3>
+                    <p>3 days streak</p>
+                    <button type="button">Complete</button>
+                </article>
+
+                <article class="habit-card">
+                    <h3>🧘 Meditate</h3>
+                    <p>10 days streak</p>
+                    <button type="button">Complete</button>
+                </article>
+
+                <article class="habit-card">
+                    <h3>✍️ Journal Writing</h3>
+                    <p>4 days streak</p>
+                    <button type="button">Complete</button>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Site footer -->
+    <footer class="site-footer">
+        <p>Built with the CodGen Frontend Internship | codgen.in</p>
+    </footer>
+
 </body>
 </html>
