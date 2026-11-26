@@ -17,7 +17,7 @@
         <div class="container">
             <h1 class="logo">🌱 Habitly</h1>
             <p class="today-date">
-                <time datetime="2026-11-16">Monday, 16 November</time>
+                <time id="today-date"></time>
             </p>
         </div>
     </header>
@@ -25,63 +25,61 @@
     <!-- Main page content -->
     <main class="container">
 
-        <!-- Daily and weekly progress summary -->
+        <!-- Daily quote -->
+        <section class="quote-card" aria-live="polite" aria-labelledby="quote-heading">
+            <h2 id="quote-heading" class="visually-hidden">Quote of the day</h2>
+            <p id="quote-text" class="quote-text">Loading...</p>
+            <p id="quote-author" class="quote-author"></p>
+        </section>
+
+        <!-- Summary -->
         <section class="summary-section" aria-labelledby="summary-heading">
             <h2 id="summary-heading">Your Progress</h2>
 
             <div class="summary-grid">
                 <article class="stat-card">
                     <h3>Done today</h3>
-                    <p>3/5</p>
+                    <p id="done-today">0/0</p>
                 </article>
 
                 <article class="stat-card">
                     <h3>Best streak</h3>
-                    <p>12 days</p>
+                    <p>—</p>
                 </article>
 
                 <article class="stat-card">
                     <h3>This week</h3>
-                    <p>78%</p>
+                    <p>—</p>
                 </article>
             </div>
         </section>
 
-        <!-- List of daily habits -->
+        <!-- Add habit -->
+        <section class="add-habit" aria-labelledby="add-heading">
+            <h2 id="add-heading">Add a habit</h2>
+
+            <form id="add-form" novalidate>
+                <div class="add-habit-row">
+                    <label class="visually-hidden" for="habit-name">Habit name</label>
+                    <input id="habit-name" name="habit-name" type="text" maxlength="40"
+                           placeholder="e.g. Walk 10 minutes" autocomplete="off">
+                    <button type="submit">Add</button>
+                </div>
+
+                <fieldset class="emoji-picker">
+                    <legend>Pick an emoji</legend>
+                    <!-- Emoji buttons are added by app.js -->
+                </fieldset>
+
+                <p id="form-message" class="form-message" role="alert"></p>
+            </form>
+        </section>
+
+        <!-- Habit list -->
         <section class="habits-section" aria-labelledby="habits-heading">
             <h2 id="habits-heading">My Habits</h2>
 
-            <div class="habits-grid">
-                <article class="habit-card">
-                    <h3>💧 Drink Water</h3>
-                    <p>7 days streak</p>
-                    <button type="button">Complete</button>
-                </article>
-
-                <article class="habit-card">
-                    <h3>📚 Read a Book</h3>
-                    <p>5 days streak</p>
-                    <button type="button">Complete</button>
-                </article>
-
-                <article class="habit-card">
-                    <h3>🏃 Exercise</h3>
-                    <p>3 days streak</p>
-                    <button type="button">Complete</button>
-                </article>
-
-                <article class="habit-card">
-                    <h3>🧘 Meditate</h3>
-                    <p>10 days streak</p>
-                    <button type="button">Complete</button>
-                </article>
-
-                <article class="habit-card">
-                    <h3>✍️ Journal Writing</h3>
-                    <p>4 days streak</p>
-                    <button type="button">Complete</button>
-                </article>
-            </div>
+            <div id="habits-grid" class="habits-grid"></div>
         </section>
 
     </main>
@@ -91,5 +89,6 @@
         <p>Built with the CodGen Frontend Internship | codgen.in</p>
     </footer>
 
+    <script src="app.js"></script>
 </body>
 </html>
