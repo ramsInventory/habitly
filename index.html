@@ -44,13 +44,23 @@
 
                 <article class="stat-card">
                     <h3>Best streak</h3>
-                    <p>—</p>
+                    <p id="best-streak">0</p>
                 </article>
 
                 <article class="stat-card">
                     <h3>This week</h3>
-                    <p>—</p>
+                    <p id="week-rate">0%</p>
                 </article>
+            </div>
+        </section>
+
+        <!-- Weekly chart -->
+        <section class="summary-section" aria-labelledby="chart-heading">
+            <h2 id="chart-heading">Last 7 days</h2>
+
+            <div class="chart-card">
+                <div id="weekly-chart" class="chart" role="img"
+                     aria-label="Habits completed over the last 7 days"></div>
             </div>
         </section>
 
@@ -78,6 +88,12 @@
         <!-- Habit list -->
         <section class="habits-section" aria-labelledby="habits-heading">
             <h2 id="habits-heading">My Habits</h2>
+
+            <div class="filter-bar" role="group" aria-label="Filter habits">
+                <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Done today</button>
+                <button type="button" class="filter-btn" data-filter="pending" aria-pressed="false">Pending</button>
+            </div>
 
             <div id="habits-grid" class="habits-grid"></div>
         </section>

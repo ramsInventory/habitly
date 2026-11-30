@@ -371,3 +371,100 @@ button:focus-visible {
     background: #F1F5F9;
     color: inherit;
 }
+
+/* ---------- Week 3: streaks, chart and filters ---------- */
+
+/* Weekly chart */
+.chart-card {
+    padding: var(--space-3);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+}
+
+.chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--space-1);
+    align-items: end;
+}
+
+.chart-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.chart-value {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+.chart-track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 160px;
+    background: #F1F5F9;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* --pct is set inline by app.js (0 to 100); 1.6px per percent fills the 160px track */
+.chart-bar {
+    width: 100%;
+    height: calc(var(--pct) * 1.6px);
+    background: var(--color-teal);
+    border-radius: 8px 8px 0 0;
+    transition: height 300ms ease;
+}
+
+.chart-label {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.chart-col.is-today .chart-bar {
+    background: var(--color-navy);
+}
+
+.chart-col.is-today .chart-label {
+    color: var(--color-navy);
+    font-weight: 800;
+}
+
+/* Filter buttons */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+}
+
+.filter-btn {
+    background: var(--color-white);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+}
+
+.filter-btn:hover {
+    background: #F1F5F9;
+    color: var(--color-navy);
+}
+
+.filter-btn.is-active,
+.filter-btn.is-active:hover {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chart-bar {
+        transition: none;
+    }
+}
