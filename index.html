@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Habitly helps you keep track of your daily habits and progress.">
     <title>Habitly | Daily Habit Tracker</title>
+
+    <!-- Set the theme before the first paint so dark-mode visitors never see a flash.
+         Keep the storage key and logic in sync with the Theme section of app.js. -->
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                var saved = localStorage.getItem('habitly.theme');
+                if (saved === 'light' || saved === 'dark') theme = saved;
+            } catch (error) { /* storage unavailable: fall back to the system setting */ }
+
+            if (theme === null) {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,27 +30,28 @@
 </head>
 <body>
 
-    <!-- Site header -->
     <header class="site-header">
         <div class="container">
             <h1 class="logo">🌱 Habitly</h1>
-            <p class="today-date">
-                <time id="today-date"></time>
-            </p>
+            <div class="header-actions">
+                <p class="today-date">
+                    <time id="today-date"></time>
+                </p>
+                <button type="button" id="theme-toggle" class="theme-toggle">
+                    <span id="theme-icon" aria-hidden="true">🌙</span>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Main page content -->
     <main class="container">
 
-        <!-- Daily quote -->
         <section class="quote-card" aria-live="polite" aria-labelledby="quote-heading">
             <h2 id="quote-heading" class="visually-hidden">Quote of the day</h2>
             <p id="quote-text" class="quote-text">Loading...</p>
             <p id="quote-author" class="quote-author"></p>
         </section>
 
-        <!-- Summary -->
         <section class="summary-section" aria-labelledby="summary-heading">
             <h2 id="summary-heading">Your Progress</h2>
 
@@ -54,7 +73,6 @@
             </div>
         </section>
 
-        <!-- Weekly chart -->
         <section class="summary-section" aria-labelledby="chart-heading">
             <h2 id="chart-heading">Last 7 days</h2>
 
@@ -64,7 +82,6 @@
             </div>
         </section>
 
-        <!-- Add habit -->
         <section class="add-habit" aria-labelledby="add-heading">
             <h2 id="add-heading">Add a habit</h2>
 
@@ -85,7 +102,6 @@
             </form>
         </section>
 
-        <!-- Habit list -->
         <section class="habits-section" aria-labelledby="habits-heading">
             <h2 id="habits-heading">My Habits</h2>
 
@@ -100,7 +116,6 @@
 
     </main>
 
-    <!-- Site footer -->
     <footer class="site-footer">
         <p>Built with the CodGen Frontend Internship | codgen.in</p>
     </footer>
